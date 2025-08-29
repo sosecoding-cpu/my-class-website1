@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class IX B — SOSE SEC 11 ROHINI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a;        /* slate-900 */
+      --bg2:#1e293b;        /* slate-800 */
+      --card:#0b1222aa;     /* translucent card */
+      --ink:#e5e7eb;        /* text */
+      --muted:#94a3b8;      /* muted */
+      --ring:#38bdf8;       /* sky-400 */
+      --grad1:#22d3ee;      /* cyan-400 */
+      --grad2:#a78bfa;      /* violet-400 */
+      --accent:#f472b6;     /* pink-400 */
+      --accent2:#fb7185;    /* rose-400 */
+      --surface:#0b1222;    /* solid card for print */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, rgba(167,139,250,.25), transparent 60%),
+        radial-gradient(1000px 700px at 110% 10%, rgba(56,189,248,.22), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      line-height:1.6;
+    }
+    header{
+      text-align:center;
+      padding:36px 16px 28px;
+    }
+    header h1{
+      margin:0 0 10px;
+      font-size:clamp(1.4rem,3.8vw,2.2rem);
+      background:linear-gradient(90deg,var(--grad1),var(--grad2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      letter-spacing:.3px;
+    }
+    header p{margin:0; color:var(--muted)}
+
+    .shell{max-width:1100px; margin:0 auto; padding:0 16px 32px}
+
+    .toolbar{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin:18px 0;
+    }
+    .search{
+      flex:1 1 280px; min-width:220px;
+      padding:12px 14px; border:1px solid rgba(148,163,184,.25);
+      background:rgba(2,6,23,.4);
+      color:var(--ink); border-radius:12px; outline:none;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
+      transition:.25s;
+    }
+    .search::placeholder{color:#93a0b8}
+    .search:focus{
+      border-color:transparent;
+      box-shadow:0 0 0 6px rgba(56,189,248,.18), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    .card{
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(15,23,42,.55), rgba(2,6,23,.55));
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.05) inset,
+        0 12px 30px rgba(0,0,0,.35),
+        0 0 0 1px rgba(148,163,184,.15);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    table{width:100%; border-collapse:separate; border-spacing:0}
+    thead th{
+      text-align:left; padding:14px 16px; font-weight:700; font-size:.95rem;
+      background:linear-gradient(90deg, rgba(167,139,250,.18), rgba(56,189,248,.18));
+      color:#f8fafc;
+    }
+    thead th:first-child{border-top-left-radius:16px}
+    thead th:last-child{border-top-right-radius:16px}
+
+    tbody tr{cursor:pointer; transition:.18s}
+    tbody td{padding:14px 16px; border-top:1px solid rgba(148,163,184,.14)}
+    tbody tr:hover{
+      background:linear-gradient(90deg, rgba(236,72,153,.08), rgba(59,130,246,.06));
+    }
+    tbody tr:nth-child(even){
+      background:linear-gradient(180deg, rgba(15,23,42,.2), rgba(2,6,23,.2));
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:24px; z-index:50;
+      background:rgba(2,6,23,.5);
+      backdrop-filter: blur(6px);
+    }
+    .overlay.show{display:flex}
+
+    .idcard{
+      width:min(420px,96vw); border-radius:20px; overflow:hidden;
+      background: linear-gradient(180deg, rgba(15,23,42,.75), rgba(2,6,23,.75));
+      color:var(--ink);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(148,163,184,.2) inset;
+      animation:pop .18s ease-out;
+      backdrop-filter: blur(12px);
+    }
+    @keyframes pop{from{transform:translateY(6px) scale(.98); opacity:.2} to{transform:none; opacity:1}}
+    .id-head{
+      padding:18px 18px 10px;
+      border-bottom:1px solid rgba(148,163,184,.18);
+    }
+    .id-title{
+      font-weight:800; letter-spacing:.3px;
+      font-size:1.05rem;
+      background:linear-gradient(90deg,var(--grad1),var(--grad2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .id-sub{color:var(--muted); font-size:.85rem; margin-top:2px}
+    .id-body{padding:16px 18px 4px}
+    .grid{display:grid; grid-template-columns:130px 1fr; gap:10px 12px; align-items:center}
+    .label{color:var(--muted); font-weight:600; font-size:.9rem}
+    .value{font-weight:700}
+
+    .id-actions{
+      display:flex; gap:10px; padding:14px; border-top:1px solid rgba(148,163,184,.18); justify-content:flex-end
+    }
+    .btn{
+      border:0; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      color:#0b1222;
+      box-shadow:0 6px 18px rgba(251,113,133,.35);
+    }
+    .btn-ghost{
+      background:rgba(148,163,184,.12); color:#e2e8f0
+    }
+
+    /* Footer */
+    footer{ text-align:center; padding:18px; color:var(--muted); font-size:.9rem }
+
+    /* Print: solid card, white bg */
+    @media print{
+      body{background:#fff; color:#111}
+      .overlay{position:static; display:block; background:#fff; backdrop-filter:none; padding:0}
+      .idcard{background:#fff; color:#111; box-shadow:none; border:1px solid #e5e7eb}
+      .id-title{color:#111; background:none}
+      .btn, nav, .toolbar, header, footer{display:none !important}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SOSE SEC 11 ROHINI — Class IX B</h1>
+    <p>16 Boys • 14 Girls • Total 30 Students</p>
+    <p>Class Teacher: Mrs Babita</p>
+    <p>Help Teacher: </p>
+    <p>Devloper: Manikya :)</p>
+  </header>
+
+  <div class="shell">
+    <div class="toolbar">
+      <input class="search" id="studentSearch" placeholder="Search student by name or roll…" />
+    </div>
+
+    <div class="card">
+      <table id="studentTable" aria-label="Student list">
+        <thead>
+          <tr><th style="width:120px">Roll No.</th><th>Name</th></tr>
+        </thead>
+        <tbody><!-- rows injected by JS --></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>© <span id="year"></span> Class IX B — SOSE SEC 11 ROHINI</footer>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="idcard" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="id-head">
+        <div class="id-title" id="dlgTitle">SOSE SEC 11 ROHINI</div>
+        <div class="id-sub">Class IX B • School Code: <span id="schoolCode">1413346</span></div>
+      </div>
+
+      <div class="id-body">
+        <div class="grid">
+          <div class="label">Roll No.</div>       <div class="value" id="vRoll">—</div>
+          <div class="label">Student ID</div>     <div class="value" id="vSID">—</div>
+          <div class="label">Name</div>           <div class="value" id="vName">—</div>
+          <div class="label">Admission No.</div>  <div class="value" id="vAdm">—</div>
+          <div class="label">DOB</div>            <div class="value" id="vDOB">—</div>
+          <div class="label">Father's Name</div>  <div class="value" id="vFather">—</div>
+          <div class="label">Mother's Name</div>  <div class="value" id="vMother">—</div>
+          <div class="label">Gender</div>         <div class="value" id="vGender">—</div>
+          <div class="label">Address</div>        <div class="value" id="vAddress">—</div>
+        </div>
+      </div>
+
+      <div class="id-actions">
+        <button class="btn btn-ghost" id="btnClose">Close</button>
+        <button class="btn btn-primary" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- DATA ----------
+const students = [
+  {roll:1,  studentId:"20160054420", name:"VIMESH GUPTA",        admissionNo:"462", dob:"May 13 2011", father:"BRAHMANAND",         mother:"SUSHILA",        gender:"Male",   address:"E-18, JAIN COLONY BARWALA, Gali no 09 110039"},
+  {roll:2,  studentId:"20160384033", name:"RITIK KUMAR",         admissionNo:"461", dob:"Oct 31 2011", father:"SANJAY SHARMA",      mother:"SAVITA",         gender:"Male",   address:"C-31, PHASE-1, VIJAY VIHAR 110085"},
+  {roll:3,  studentId:"20170367592", name:"AYUSH KUMAR DWIVEDI", admissionNo:"460", dob:"Aug 11 2011", father:"PRABHAT KUMAR DWIVEDI",mother:"POONAM DWIVEDI", gender:"Male",   address:"152 RITHALA 110085"},
+  {roll:4,  studentId:"12345678910", name:"Toyush",              admissionNo:"123", dob:"Mar 9 2012", father:"MANIKYA",             mother:"JYOTI",          gender:"Male",   address:"XYZ"},
+  {roll:5,  studentId:"20200211529", name:"SAKSHAM",             admissionNo:"466", dob:"May 7 2011",  father:"SUNIL KUMAR",        mother:"POOJA",          gender:"Male",   address:"C-199 SECTOR-1 ROHINI 110085"},
+  {roll:6,  studentId:"20210009984", name:"HANSIKA",             admissionNo:"484", dob:"Nov 16 2011", father:"SANDEEP",            mother:"RENU",           gender:"Female", address:"8/21 Gupta Colony, Bhagya Vihar, Mubarikpur"},
+  {roll:7,  studentId:"20210022239", name:"MEDENI SAH",          admissionNo:"453", dob:"Oct 2 2011",  father:"SANJEET KUMAR",      mother:"CHUNAMANI KUMARI",gender:"Female", address:"P-4/367, SULTANPURI 110086"},
+  {roll:8,  studentId:"20210280611", name:"KUNAL",               admissionNo:"474", dob:"Sep 16 2011", father:"VINAY KUMAR",        mother:"PINKY SHAKYA",   gender:"Male",   address:"Prahlad Pur Bangar, Delhi"},
+  {roll:9,  studentId:"20210383943", name:"MANIKYA MISHRA",      admissionNo:"491", dob:"Feb 4 2012",  father:"NIRAJ MISHRA",       mother:"PINKI",          gender:"Male",   address:"C-1/177, SECTOR 20, ROHINI"},
+  {roll:10, studentId:"20210460194", name:"PRIYA JHA",           admissionNo:"465", dob:"Mar 16 2012", father:"ANAND KUMAR JHA",    mother:"RANI JHA",       gender:"Female", address:"F-132, Inder Enclave-II, Kirari Suleman Nagar 110086"},
+  {roll:11, studentId:"20220000996", name:"NIDHI",               admissionNo:"451", dob:"Oct 28 2011", father:"SUMIT",              mother:"LEELAM",         gender:"Female", address:"D-1/198 SULTANPURI 110086"},
+  {roll:12, studentId:"20220226168", name:"ADHARAV",             admissionNo:"464", dob:"Sep 27 2011", father:"ASHOK KUMAR",        mother:"BABITA",         gender:"Male",   address:"B-12 KARAN VIHAR, KIRARI SULEMAN NAGAR 110086"},
+  {roll:13, studentId:"20220228734", name:"JYOTI MATHUR",        admissionNo:"469", dob:"Apr 24 2010", father:"SACHENDER KUMAR",    mother:"SIMPY",          gender:"Female", address:"H.NO-343, GALI NO-11, SAMAY PUR 110042"},
+  {roll:14, studentId:"20220237104", name:"SANYAM",              admissionNo:"493", dob:"Nov 5 2011",  father:"NAVNEET",            mother:"SHASHIBALA",     gender:"Male",   address:"F-2/72, SECTOR-16, ROHINI, DELHI 110089"},
+  {roll:15, studentId:"20220262621", name:"NAVYA",               admissionNo:"459", dob:"Aug 25 2012", father:"PRAKASH KUMAR",      mother:"LALITA",         gender:"Female", address:"HOUSE NO 3615/125, GALI NO 98/5, B-BLOCK, SANT NAGAR, BURARI, DELHI 110084"},
+  {roll:16, studentId:"20220275725", name:"AVIYANSH JAIN",       admissionNo:"463", dob:"May 5 2011",  father:"ALANKAR JAIN",       mother:"NEERU JAIN",     gender:"Male",   address:"A-2/118-119, SECTOR-11, ROHINI, DELHI 110085"},
+  {roll:17, studentId:"20220285865", name:"VANSHIKA",            admissionNo:"471", dob:"Aug 12 2011", father:"MADAN LAL",          mother:"MEERA DEVI",     gender:"Female", address:"C-10/1445, SULTANPURI, DELHI 110086"},
+  {roll:18, studentId:"20220297959", name:"VIBHAV NIRVAN",       admissionNo:"456", dob:"Mar 12 2011", father:"AMIT KUMAR",         mother:"POOJA VERMA",    gender:"Male",   address:"A-8, POOTH KALAN ROAD, PRAHLAD PUR BANGAR, DELHI 110042"},
+  {roll:19, studentId:"20250096064", name:"PRATIBHA",            admissionNo:"488", dob:"Jan 14 2012", father:"SANJAY KUMAR",       mother:"YASH KUMARI",    gender:"Female", address:"P-14, KRISHAN VIHAR 110086"},
+  {roll:20, studentId:"20250130521", name:"MANVI SINGH",         admissionNo:"467", dob:"Jan 12 2012", father:"MUKESH KUMAR",       mother:"ANJU KUMARI",    gender:"Female", address:"House Number 05, Ambedkar Colony, Khera Khurd 110082"},
+  {roll:21, studentId:"20250144116", name:"DIKSHA",              admissionNo:"454", dob:"May 27 2011", father:"BHARAT",             mother:"RADHA",          gender:"Female", address:"Baljeet Vihar, Nithari, North West Delhi 110086"},
+  {roll:22, studentId:"20250178430", name:"MANSHI",              admissionNo:"457", dob:"Dec 16 2011", father:"MUKESH KUMAR",       mother:"SUJATA",         gender:"Female", address:"HOUSE NO-9, E-BLOCK, MANGOLPURI, NORTH WEST DELHI 110083"},
+  {roll:23, studentId:"10987654321", name:"MOKSH",               admissionNo:"321", dob:"XYZ",        father:"YZX",                mother:"XZY",            gender:"Male",   address:"ZYX"},
+  {roll:24, studentId:"20250262887", name:"BHUPENDER YADAV",     admissionNo:"452", dob:"Aug 12 2010", father:"MANOJ KUMAR",        mother:"MOHINI",         gender:"Male",   address:"U-50 A, BUDH VIHAR, PH-1"},
+  {roll:25, studentId:"20250263511", name:"MAYANK",              admissionNo:"455", dob:"May 1 2011",  father:"VIVEK",              mother:"BABLI",          gender:"Male",   address:"HN F-105, RAMA VIHAR, KARALA"},
+  {roll:26, studentId:"20250268750", name:"SAKSHAM",             admissionNo:"468", dob:"Nov 16 2010", father:"APPU",               mother:"POONAM",         gender:"Male",   address:"PLOT NO 44, KHASRA 104/16, BLK-B, SHER SINGH ENCLAVE"},
+  {roll:27, studentId:"20250272963", name:"SAIYAM SINGH",        admissionNo:"487", dob:"Sep 11 2011", father:"SURJIT KUMAR",       mother:"ANITA RANI",     gender:"Male",   address:"214A, BLK-D, GALI NO-3, RAMA VIHAR"},
+  {roll:28, studentId:"20250272976", name:"SAHASRA JAISWAR",     admissionNo:"473", dob:"Sep 10 2011", father:"SUDHIR JAISWAR",     mother:"PRIYA JAISWAR",  gender:"Female", address:"G-26/368, SECTOR-3, ROHINI"},
+  {roll:29, studentId:"20250277324", name:"MANIYA SAINI",        admissionNo:"478", dob:"Jan 20 2012", father:"SOMPAL",             mother:"SARITA SAINI",   gender:"Female", address:"HN 42-43, SECOND FLOOR, PKT-26, SECTOR-24, ROHINI"},
+  {roll:30, studentId:"20250279932", name:"DRISHTI RATHI",       admissionNo:"483", dob:"Jan 28 2012", father:"NARENDER KUMAR",     mother:"SUSHMA",         gender:"Female", address:"HN 693, TAU VIHAR MARG, LADPUR"},
+  {roll:31, studentId:"20250282867", name:"NAKSH GOYAL",         admissionNo:"490", dob:"Feb 15 2012", father:"SANJEEV GOYAL",      mother:"SAVITA GOYAL",   gender:"Male",   address:"141-142, UNITY ENCLAVE, A-3, SECTOR-28, ROHINI"},
+  {roll:32, studentId:"20250282880", name:"YASH KUMAR",          admissionNo:"489", dob:"Apr 9 2012",  father:"SUNIL KUMAR",        mother:"SUDHA MEHTA",    gender:"Male",   address:"H.NO. Y-671, GALI NO-16, SWAROOP NAGAR 110042"}
+];
+
+    // ---------- HELPERS ----------
+    const $ = sel => document.querySelector(sel);
+    const pad2 = n => String(n).padStart(2,'0');
+
+    // Fill year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Build table from data
+    const tbody = document.querySelector("#studentTable tbody");
+    const byRoll = new Map();
+    students
+      .slice() // copy
+      .sort((a,b)=> Number(a.roll) - Number(b.roll))
+      .forEach(s=>{
+        const rollDisp = pad2(s.roll);
+        byRoll.set(rollDisp, s); // map with padded key for consistency
+
+        const tr = document.createElement("tr");
+        tr.dataset.roll = rollDisp;
+        tr.innerHTML = `<td>${rollDisp}</td><td>${s.name}</td>`;
+        tr.addEventListener("click", ()=> openCard(rollDisp));
+        tbody.appendChild(tr);
+      });
+
+    // Search
+    $("#studentSearch").addEventListener("input", ()=>{
+      const q = $("#studentSearch").value.toLowerCase().trim();
+      document.querySelectorAll("#studentTable tbody tr").forEach(tr=>{
+        const txt = (tr.children[0].textContent + " " + tr.children[1].textContent).toLowerCase();
+        tr.style.display = txt.includes(q) ? "" : "none";
+      });
+    });
+
+    // Modal open/close
+    function openCard(roll){
+      const s = byRoll.get(roll);
+      if(!s) return;
+
+      $("#vRoll").textContent    = pad2(s.roll);
+      $("#vSID").textContent     = s.studentId || "—";
+      $("#vName").textContent    = s.name || "—";
+      $("#vAdm").textContent     = s.admissionNo || "—";
+      $("#vDOB").textContent     = s.dob || "—";
+      $("#vFather").textContent  = s.father || "—";
+      $("#vMother").textContent  = s.mother || "—";
+      $("#vGender").textContent  = s.gender || "—";
+      $("#vAddress").textContent = s.address || "—";
+
+      $("#overlay").classList.add("show");
+      $("#overlay").setAttribute("aria-hidden","false");
+    }
+    function closeCard(){
+      $("#overlay").classList.remove("show");
+      $("#overlay").setAttribute("aria-hidden","true");
+    }
+    $("#btnClose").addEventListener("click", closeCard);
+    $("#overlay").addEventListener("click", e=>{ if(e.target.id==="overlay") closeCard(); });
+    window.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCard(); });
+  </script>
+</body>
+</html>
